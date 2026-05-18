@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Let's Learn Academy</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            arabic: ['Tajawal', 'sans-serif'],
+            english: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { font-family: 'Tajawal', sans-serif; }
+    .font-en { font-family: 'Outfit', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2d1b69 50%, #1a1a2e 100%); }
+    .gradient-card { background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    .glow { box-shadow: 0 0 40px rgba(99, 102, 241, 0.15); }
+    .card-hover { transition: all 0.3s ease; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    @keyframes float { 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-10px); } }
+    .float { animation: float 3s ease-in-out infinite; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; opacity:0; }
+    .fade-up-d2 { animation-delay: 0.2s; opacity:0; }
+    .fade-up-d3 { animation-delay: 0.3s; opacity:0; }
+    .nav-active { border-bottom: 3px solid #6366f1; color: #6366f1; }
+    .scroll-smooth { scroll-behavior: smooth; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; padding: 12px 24px; border-radius: 8px; color: white; font-weight: 500; opacity: 0; transition: opacity 0.3s; }
+    .toast.show { opacity: 1; }
+    .toast-success { background: #10b981; }
+    .toast-error { background: #ef4444; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-white text-gray-800 overflow-auto scroll-smooth"><!-- Toast -->
+  <div id="toast" class="toast"></div><!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50 transition-all">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+     <div class="flex items-center gap-2">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"><span class="text-white font-bold font-en text-sm">LL</span>
+      </div><span class="text-xl font-bold font-en bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Let's Learn</span>
+     </div>
+     <div class="hidden md:flex items-center gap-6 text-sm font-medium"><a href="#home" class="nav-link hover:text-indigo-600 transition py-1">الرئيسية</a> <a href="#subjects" class="nav-link hover:text-indigo-600 transition py-1">المواد</a> <a href="#courses" class="nav-link hover:text-indigo-600 transition py-1">الكورسات</a> <a href="#quran" class="nav-link hover:text-indigo-600 transition py-1">القرآن</a> <a href="#drawing" class="nav-link hover:text-indigo-600 transition py-1">الرسم</a> <a href="#features" class="nav-link hover:text-indigo-600 transition py-1">المميزات</a> <a href="#testimonials" class="nav-link hover:text-indigo-600 transition py-1">آراء الطلاب</a> <a href="#contact" class="nav-link hover:text-indigo-600 transition py-1">تواصل معنا</a>
+     </div><button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+    </div>
+   </div><!-- Mobile Menu -->
+   <div id="mobile-menu" class="hidden md:hidden bg-white border-t px-4 pb-4">
+    <div class="flex flex-col gap-3 pt-3 text-sm font-medium"><a href="#home" class="mobile-nav py-2 hover:text-indigo-600">الرئيسية</a> <a href="#subjects" class="mobile-nav py-2 hover:text-indigo-600">المواد</a> <a href="#courses" class="mobile-nav py-2 hover:text-indigo-600">الكورسات</a> <a href="#quran" class="mobile-nav py-2 hover:text-indigo-600">القرآن</a> <a href="#drawing" class="mobile-nav py-2 hover:text-indigo-600">الرسم</a> <a href="#features" class="mobile-nav py-2 hover:text-indigo-600">المميزات</a> <a href="#testimonials" class="mobile-nav py-2 hover:text-indigo-600">آراء الطلاب</a> <a href="#contact" class="mobile-nav py-2 hover:text-indigo-600">تواصل معنا</a>
+    </div>
+   </div>
+  </nav><!-- Hero Section -->
+  <section id="home" class="gradient-hero min-h-[600px] flex items-center pt-16 relative overflow-hidden">
+   <div class="absolute inset-0 opacity-10">
+    <div class="absolute top-20 right-20 w-72 h-72 bg-indigo-500 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-20 w-96 h-96 bg-purple-500 rounded-full blur-3xl"></div>
+   </div>
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+     <div class="text-white fade-up">
+      <h1 id="hero-title" class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-6">ابدأ رحلتك التعليمية مع <span class="font-en text-indigo-300">Let's Learn</span></h1>
+      <p id="hero-subtitle" class="text-lg text-gray-300 mb-8 leading-relaxed">منصة تعليمية شاملة لكل المراحل والمناهج العربية — من الابتدائي للثانوي، ومن المنهج المصري للسعودي والقطري</p>
+      <div class="flex flex-wrap gap-4"><a href="#courses" class="px-8 py-3 bg-indigo-500 hover:bg-indigo-600 text-white rounded-xl font-bold transition shadow-lg shadow-indigo-500/30">ابدأ الآن</a> <a href="#subjects" class="px-8 py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold transition border border-white/20">تصفح الكورسات</a>
+      </div>
+      <div class="flex gap-8 mt-10 text-sm text-gray-400">
+       <div>
+        <span class="text-2xl font-bold text-white block">+500</span>طالب نشط
+       </div>
+       <div>
+        <span class="text-2xl font-bold text-white block">+50</span>مدرس متخصص
+       </div>
+       <div>
+        <span class="text-2xl font-bold text-white block">+100</span>كورس متاح
+       </div>
+      </div>
+     </div>
+     <div class="hidden md:flex justify-center">
+      <div class="float relative">
+       <svg width="320" height="320" viewbox="0 0 320 320" class="drop-shadow-2xl"><defs>
+         <lineargradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#6366f1" />
+          <stop offset="100%" style="stop-color:#a855f7" />
+         </lineargradient>
+        </defs> <rect x="40" y="40" width="240" height="240" rx="30" fill="url(#g1)" opacity="0.15" /> <rect x="60" y="60" width="200" height="200" rx="24" fill="url(#g1)" opacity="0.3" /> <rect x="80" y="80" width="160" height="160" rx="20" fill="url(#g1)" opacity="0.6" /> <text x="160" y="150" text-anchor="middle" fill="white" font-size="32" font-weight="bold" font-family="Outfit">
+         Let's
+        </text> <text x="160" y="185" text-anchor="middle" fill="white" font-size="32" font-weight="bold" font-family="Outfit">
+         Learn
+        </text> <text x="160" y="210" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="14" font-family="Tajawal">
+         تعلّم بلا حدود
+        </text>
+       </svg>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Curricula Banner -->
+  <section class="bg-gradient-to-r from-indigo-50 to-purple-50 py-6 border-b">
+   <div class="max-w-7xl mx-auto px-4">
+    <div class="flex flex-wrap justify-center items-center gap-6 text-sm font-bold text-gray-600"><span class="text-indigo-600">المناهج المدعومة:</span> <span class="bg-white px-4 py-2 rounded-full shadow-sm">🇪🇬 المنهج المصري</span> <span class="bg-white px-4 py-2 rounded-full shadow-sm">🇸🇦 المنهج السعودي</span> <span class="bg-white px-4 py-2 rounded-full shadow-sm">🇶🇦 المنهج القطري</span> <span class="bg-white px-4 py-2 rounded-full shadow-sm">📚 مناهج عربية أخرى</span>
+    </div>
+   </div>
+  </section><!-- Subjects Section -->
+  <section id="subjects" class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-indigo-600 font-bold text-sm bg-indigo-50 px-4 py-1 rounded-full">المواد الدراسية</span>
+     <h2 class="text-3xl font-black mt-4 mb-3">مواد لكل المراحل الدراسية</h2>
+     <p class="text-gray-500">ابتدائي • إعدادي • ثانوي</p>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+     <div class="card-hover bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       📖
+      </div>
+      <h3 class="font-bold text-sm">اللغة العربية</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🔢
+      </div>
+      <h3 class="font-bold text-sm">الرياضيات</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🔬
+      </div>
+      <h3 class="font-bold text-sm">العلوم</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🌍
+      </div>
+      <h3 class="font-bold text-sm">اللغة الإنجليزية</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🗺️
+      </div>
+      <h3 class="font-bold text-sm">الدراسات الاجتماعية</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       ⚛️
+      </div>
+      <h3 class="font-bold text-sm">الفيزياء</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🧪
+      </div>
+      <h3 class="font-bold text-sm">الكيمياء</h3>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-teal-50 to-teal-100 rounded-2xl p-6 text-center">
+      <div class="text-3xl mb-3">
+       🧬
+      </div>
+      <h3 class="font-bold text-sm">الأحياء</h3>
+     </div>
+    </div>
+   </div>
+  </section><!-- Courses Section -->
+  <section id="courses" class="py-20 bg-gray-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-purple-600 font-bold text-sm bg-purple-50 px-4 py-1 rounded-full">الكورسات التعليمية</span>
+     <h2 class="text-3xl font-black mt-4 mb-3">طوّر مهاراتك مع كورساتنا المتخصصة</h2>
+     <p class="text-gray-500">كورسات عملية بشهادات إتمام معتمدة</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🤖
+      </div>
+      <h3 class="font-bold text-lg mb-2">الذكاء الاصطناعي</h3>
+      <p class="text-gray-500 text-sm">تعلم أساسيات AI وتطبيقاته العملية</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       💻
+      </div>
+      <h3 class="font-bold text-lg mb-2">البرمجة</h3>
+      <p class="text-gray-500 text-sm">من الصفر حتى الاحتراف في لغات البرمجة</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🎨
+      </div>
+      <h3 class="font-bold text-lg mb-2 font-en">Photoshop</h3>
+      <p class="text-gray-500 text-sm">احترف تعديل الصور والتصميم</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       ✨
+      </div>
+      <h3 class="font-bold text-lg mb-2 font-en">Canva</h3>
+      <p class="text-gray-500 text-sm">صمم محتوى احترافي بسهولة</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🎬
+      </div>
+      <h3 class="font-bold text-lg mb-2">المونتاج</h3>
+      <p class="text-gray-500 text-sm">تعلم تحرير الفيديو باحترافية</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🖌️
+      </div>
+      <h3 class="font-bold text-lg mb-2">التصميم الجرافيكي</h3>
+      <p class="text-gray-500 text-sm">أسس التصميم والهوية البصرية</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🐱
+      </div>
+      <h3 class="font-bold text-lg mb-2 font-en">Scratch</h3>
+      <p class="text-gray-500 text-sm">برمجة ممتعة للأطفال</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       🖥️
+      </div>
+      <h3 class="font-bold text-lg mb-2 font-en">ICDL</h3>
+      <p class="text-gray-500 text-sm">الرخصة الدولية لقيادة الحاسوب</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center text-xl mb-4">
+       📱
+      </div>
+      <h3 class="font-bold text-lg mb-2">التسويق الإلكتروني</h3>
+      <p class="text-gray-500 text-sm">استراتيجيات التسويق الرقمي</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Quran Section -->
+  <section id="quran" class="py-20 bg-gradient-to-br from-emerald-50 to-teal-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-emerald-600 font-bold text-sm bg-emerald-100 px-4 py-1 rounded-full">🕌 القرآن الكريم</span>
+     <h2 class="text-3xl font-black mt-4 mb-3">قسم تحفيظ القرآن الكريم</h2>
+     <p class="text-gray-500">حصص أونلاين مع معلمين متخصصين</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+      <div class="text-3xl mb-3">
+       📗
+      </div>
+      <h3 class="font-bold mb-2">تحفيظ القرآن</h3>
+      <p class="text-gray-500 text-sm">للأطفال والكبار بأساليب ميسّرة</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+      <div class="text-3xl mb-3">
+       🎙️
+      </div>
+      <h3 class="font-bold mb-2">تعليم التجويد</h3>
+      <p class="text-gray-500 text-sm">أحكام التجويد بالصوت والصورة</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+      <div class="text-3xl mb-3">
+       ✅
+      </div>
+      <h3 class="font-bold mb-2">تصحيح التلاوة</h3>
+      <p class="text-gray-500 text-sm">مع مقرئين معتمدين</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+      <div class="text-3xl mb-3">
+       📋
+      </div>
+      <h3 class="font-bold mb-2">متابعة الحفظ</h3>
+      <p class="text-gray-500 text-sm">نظام مراجعة وتثبيت متقدم</p>
+     </div>
+     <div class="card-hover bg-white rounded-2xl p-6 shadow-sm border border-emerald-100">
+      <div class="text-3xl mb-3">
+       👨‍🏫
+      </div>
+      <h3 class="font-bold mb-2">حصص أونلاين</h3>
+      <p class="text-gray-500 text-sm">مباشرة مع معلمين متخصصين</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Drawing Section -->
+  <section id="drawing" class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-pink-600 font-bold text-sm bg-pink-50 px-4 py-1 rounded-full">🎨 قسم الرسم</span>
+     <h2 class="text-3xl font-black mt-4 mb-3">تعليم الرسم من الصفر</h2>
+     <p class="text-gray-500">يدوي ورقمي — للمبتدئين والمتقدمين</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border border-pink-100">
+      <div class="text-3xl mb-3">
+       ✏️
+      </div>
+      <h3 class="font-bold mb-2">أساسيات الرسم</h3>
+      <p class="text-gray-500 text-sm">التظليل والمنظور والخطوط</p>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border border-pink-100">
+      <div class="text-3xl mb-3">
+       🖼️
+      </div>
+      <h3 class="font-bold mb-2">رسم واقعي</h3>
+      <p class="text-gray-500 text-sm">بورتريه ومناظر طبيعية</p>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border border-pink-100">
+      <div class="text-3xl mb-3">
+       🎭
+      </div>
+      <h3 class="font-bold mb-2">رسم كرتوني</h3>
+      <p class="text-gray-500 text-sm">شخصيات وقصص مصورة</p>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border border-pink-100">
+      <div class="text-3xl mb-3">
+       💻
+      </div>
+      <h3 class="font-bold mb-2 font-en">Digital Drawing</h3>
+      <p class="text-gray-500 text-sm">الرسم الرقمي بالتابلت</p>
+     </div>
+     <div class="card-hover bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl p-6 border border-pink-100">
+      <div class="text-3xl mb-3">
+       🧒
+      </div>
+      <h3 class="font-bold mb-2">إبداع الأطفال</h3>
+      <p class="text-gray-500 text-sm">تنمية المهارات الفنية للصغار</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Features Section -->
+  <section id="features" class="py-20 bg-gray-50">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-indigo-600 font-bold text-sm bg-indigo-50 px-4 py-1 rounded-full">لماذا Let's Learn؟</span>
+     <h2 class="text-3xl font-black mt-4">مميزات المنصة</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="monitor-smartphone" class="w-6 h-6 text-indigo-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">موبايل وكمبيوتر</h3>
+      <p class="text-gray-500 text-sm">يعمل على جميع الأجهزة</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="video" class="w-6 h-6 text-purple-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">فيديوهات تعليمية</h3>
+      <p class="text-gray-500 text-sm">محتوى مسجل ومباشر</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="file-check" class="w-6 h-6 text-green-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">اختبارات وواجبات</h3>
+      <p class="text-gray-500 text-sm">تقييم مستمر للمستوى</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-amber-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="award" class="w-6 h-6 text-amber-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">شهادات إتمام</h3>
+      <p class="text-gray-500 text-sm">شهادات معتمدة</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="users" class="w-6 h-6 text-cyan-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">مدرسون متخصصون</h3>
+      <p class="text-gray-500 text-sm">خبرة تعليمية طويلة</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-rose-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="layout-dashboard" class="w-6 h-6 text-rose-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">لوحة تحكم</h3>
+      <p class="text-gray-500 text-sm">للطلاب والمدرسين</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-teal-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="credit-card" class="w-6 h-6 text-teal-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">نظام اشتراكات</h3>
+      <p class="text-gray-500 text-sm">خطط مرنة ومناسبة</p>
+     </div>
+     <div class="text-center p-6">
+      <div class="w-14 h-14 bg-violet-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+       <i data-lucide="sparkles" class="w-6 h-6 text-violet-600"></i>
+      </div>
+      <h3 class="font-bold mb-2">تصميم عصري</h3>
+      <p class="text-gray-500 text-sm">واجهة سهلة وممتعة</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- Testimonials -->
+  <section id="testimonials" class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-indigo-600 font-bold text-sm bg-indigo-50 px-4 py-1 rounded-full">آراء الطلاب</span>
+     <h2 class="text-3xl font-black mt-4">ماذا يقول طلابنا؟</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+      <div class="flex gap-1 text-amber-400 mb-3">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="text-gray-600 text-sm mb-4">"المنصة ممتازة جداً، ابني تحسن مستواه بشكل ملحوظ في الرياضيات والعلوم خلال شهرين فقط!"</p>
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-indigo-100 rounded-full flex items-center justify-center font-bold text-indigo-600">
+        أ
+       </div>
+       <div>
+        <p class="font-bold text-sm">أم أحمد</p>
+        <p class="text-gray-400 text-xs">ولي أمر</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+      <div class="flex gap-1 text-amber-400 mb-3">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="text-gray-600 text-sm mb-4">"كورس البرمجة كان رائع! تعلمت أساسيات Python وبدأت أبني مشاريع صغيرة بنفسي."</p>
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center font-bold text-purple-600">
+        م
+       </div>
+       <div>
+        <p class="font-bold text-sm">محمد</p>
+        <p class="text-gray-400 text-xs">طالب ثانوي</p>
+       </div>
+      </div>
+     </div>
+     <div class="bg-gray-50 rounded-2xl p-6 border border-gray-100">
+      <div class="flex gap-1 text-amber-400 mb-3">
+       ⭐⭐⭐⭐⭐
+      </div>
+      <p class="text-gray-600 text-sm mb-4">"قسم تحفيظ القرآن ممتاز، المعلمين صبورين جداً وأسلوبهم سهل ومشجع."</p>
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center font-bold text-emerald-600">
+        ن
+       </div>
+       <div>
+        <p class="font-bold text-sm">نورة</p>
+        <p class="text-gray-400 text-xs">طالبة</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- FAQ -->
+  <section class="py-20 bg-gray-50">
+   <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-indigo-600 font-bold text-sm bg-indigo-50 px-4 py-1 rounded-full">أسئلة شائعة</span>
+     <h2 class="text-3xl font-black mt-4">الأسئلة الشائعة</h2>
+    </div>
+    <div class="space-y-4" id="faq-container">
+     <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden"><button class="faq-btn w-full text-right p-5 font-bold flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)"> <span>كيف أبدأ الاشتراك في المنصة؟</span> <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i> </button>
+      <div class="faq-answer hidden px-5 pb-5 text-gray-500 text-sm">
+       تواصل معنا عبر الهاتف أو البريد الإلكتروني وسنساعدك في اختيار الخطة المناسبة وتسجيل الحساب.
+      </div>
+     </div>
+     <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden"><button class="faq-btn w-full text-right p-5 font-bold flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)"> <span>هل الحصص مباشرة أم مسجلة؟</span> <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i> </button>
+      <div class="faq-answer hidden px-5 pb-5 text-gray-500 text-sm">
+       نوفر كلا النوعين — حصص مباشرة مع المدرس وفيديوهات مسجلة يمكنك مشاهدتها في أي وقت.
+      </div>
+     </div>
+     <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden"><button class="faq-btn w-full text-right p-5 font-bold flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)"> <span>هل يوجد شهادات بعد إتمام الكورس؟</span> <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i> </button>
+      <div class="faq-answer hidden px-5 pb-5 text-gray-500 text-sm">
+       نعم! بعد إتمام أي كورس بنجاح تحصل على شهادة إتمام معتمدة من المنصة.
+      </div>
+     </div>
+     <div class="faq-item bg-white rounded-xl border border-gray-100 overflow-hidden"><button class="faq-btn w-full text-right p-5 font-bold flex justify-between items-center hover:bg-gray-50 transition" onclick="toggleFaq(this)"> <span>ما هي المراحل الدراسية المتاحة؟</span> <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i> </button>
+      <div class="faq-answer hidden px-5 pb-5 text-gray-500 text-sm">
+       نغطي جميع المراحل: الابتدائي والإعدادي والثانوي، مع دعم المنهج المصري والسعودي والقطري ومناهج عربية أخرى.
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- Contact Section -->
+  <section id="contact" class="py-20 bg-white">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-14"><span class="text-indigo-600 font-bold text-sm bg-indigo-50 px-4 py-1 rounded-full">تواصل معنا</span>
+     <h2 class="text-3xl font-black mt-4">نحن هنا لمساعدتك</h2>
+     <p class="text-gray-500 mt-2">الرد خلال 24–48 ساعة</p>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-12"><!-- Contact Info -->
+     <div class="space-y-6">
+      <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+       <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center shrink-0">
+        <i data-lucide="phone" class="w-5 h-5 text-indigo-600"></i>
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">الهاتف</h3>
+        <p id="display-phone" class="text-gray-500 font-en" dir="ltr">01060051738</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+       <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center shrink-0">
+        <i data-lucide="mail" class="w-5 h-5 text-purple-600"></i>
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">البريد الإلكتروني</h3>
+        <p id="display-email" class="text-gray-500 font-en text-sm" dir="ltr">letslearnacademy8@gmail.com</p>
+       </div>
+      </div>
+      <div class="flex items-start gap-4 p-4 bg-gray-50 rounded-xl">
+       <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center shrink-0">
+        <i data-lucide="map-pin" class="w-5 h-5 text-green-600"></i>
+       </div>
+       <div>
+        <h3 class="font-bold mb-1">العنوان</h3>
+        <p class="text-gray-500 font-en">Alexandria, Egypt</p>
+       </div>
+      </div>
+     </div><!-- Contact Form -->
+     <form id="contact-form" class="space-y-4 bg-gray-50 p-8 rounded-2xl border border-gray-100">
+      <div><label for="cf-name" class="block text-sm font-bold mb-2">الاسم الكامل</label> <input type="text" id="cf-name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition" placeholder="أدخل اسمك">
+      </div>
+      <div><label for="cf-email" class="block text-sm font-bold mb-2">البريد الإلكتروني</label> <input type="email" id="cf-email" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition" placeholder="example@email.com" dir="ltr">
+      </div>
+      <div><label for="cf-phone" class="block text-sm font-bold mb-2">رقم الهاتف</label> <input type="tel" id="cf-phone" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition" placeholder="01xxxxxxxxx" dir="ltr">
+      </div>
+      <div><label for="cf-message" class="block text-sm font-bold mb-2">الرسالة</label> <textarea id="cf-message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 outline-none transition resize-none" placeholder="اكتب رسالتك هنا..."></textarea>
+      </div><button type="submit" id="submit-btn" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-lg shadow-indigo-200"> <span id="submit-text">إرسال الرسالة</span> <span id="submit-loading" class="hidden">جاري الإرسال...</span> </button>
+     </form>
+    </div>
+   </div>
+  </section><!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+     <div>
+      <div class="flex items-center gap-2 mb-4">
+       <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center"><span class="text-white font-bold font-en text-sm">LL</span>
+       </div><span class="text-xl font-bold font-en">Let's Learn</span>
+      </div>
+      <p class="text-gray-400 text-sm">منصة تعليمية شاملة لكل المراحل والمناهج العربية</p>
+     </div>
+     <div>
+      <h3 class="font-bold mb-4">روابط سريعة</h3>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li><a href="#subjects" class="hover:text-white transition">المواد الدراسية</a></li>
+       <li><a href="#courses" class="hover:text-white transition">الكورسات</a></li>
+       <li><a href="#quran" class="hover:text-white transition">تحفيظ القرآن</a></li>
+       <li><a href="#drawing" class="hover:text-white transition">قسم الرسم</a></li>
+      </ul>
+     </div>
+     <div>
+      <h3 class="font-bold mb-4">المراحل الدراسية</h3>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li>المرحلة الابتدائية</li>
+       <li>المرحلة الإعدادية</li>
+       <li>المرحلة الثانوية</li>
+      </ul>
+     </div>
+     <div>
+      <h3 class="font-bold mb-4">تواصل معنا</h3>
+      <ul class="space-y-2 text-sm text-gray-400">
+       <li class="font-en" dir="ltr">📱 01060051738</li>
+       <li class="font-en text-xs" dir="ltr">📧 letslearnacademy8@gmail.com</li>
+       <li>📍 Alexandria, Egypt</li>
+      </ul>
+     </div>
+    </div>
+    <div class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500">
+     <p>© 2024 Let's Learn Academy. جميع الحقوق محفوظة.</p>
+    </div>
+   </div>
+  </footer>
+  <script>
+  // Default config
+  const defaultConfig = {
+    hero_title: 'ابدأ رحلتك التعليمية مع Let\'s Learn',
+    hero_subtitle: 'منصة تعليمية شاملة لكل المراحل والمناهج العربية — من الابتدائي للثانوي، ومن المنهج المصري للسعودي والقطري',
+    contact_phone: '01060051738',
+    contact_email: 'letslearnacademy8@gmail.com',
+    background_color: '#1e3a5f',
+    surface_color: '#ffffff',
+    text_color: '#1f2937',
+    primary_action_color: '#4f46e5',
+    secondary_action_color: '#7c3aed',
+    font_family: 'Tajawal',
+    font_size: 16
+  };
+
+  // Element SDK
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => {
+      const c = { ...defaultConfig, ...config };
+      // Hero title
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.innerHTML = c.hero_title.includes('Let\'s Learn') ? c.hero_title.replace("Let's Learn", '<span class="font-en text-indigo-300">Let\'s Learn</span>') : c.hero_title;
+      const heroSub = document.getElementById('hero-subtitle');
+      if (heroSub) heroSub.textContent = c.hero_subtitle;
+      // Contact
+      const dp = document.getElementById('display-phone');
+      if (dp) dp.textContent = c.contact_phone;
+      const de = document.getElementById('display-email');
+      if (de) de.textContent = c.contact_email;
+      // Colors
+      document.querySelectorAll('.gradient-hero').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.secondary_action_color} 50%, #1a1a2e 100%)`;
+      });
+      document.querySelectorAll('[data-primary-btn]').forEach(el => {
+        el.style.backgroundColor = c.primary_action_color;
+      });
+      // Font
+      document.body.style.fontFamily = `${c.font_family}, Tajawal, sans-serif`;
+      // Font size
+      document.body.style.fontSize = `${c.font_size}px`;
+    },
+    mapToCapabilities: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return {
+        recolorables: [
+          { get: () => c.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => c.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => c.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => c.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => c.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => c.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => c.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      };
+    },
+    mapToEditPanelValues: (config) => {
+      const c = { ...defaultConfig, ...config };
+      return new Map([
+        ['hero_title', c.hero_title],
+        ['hero_subtitle', c.hero_subtitle],
+        ['contact_phone', c.contact_phone],
+        ['contact_email', c.contact_email]
+      ]);
+    }
+  });
+
+  // Data SDK for contact form
+  const dataHandler = { onDataChanged(data) {} };
+  window.dataSdk.init(dataHandler);
+
+  // Contact form
+  document.getElementById('contact-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const txtEl = document.getElementById('submit-text');
+    const loadEl = document.getElementById('submit-loading');
+    btn.disabled = true;
+    txtEl.classList.add('hidden');
+    loadEl.classList.remove('hidden');
+
+    const result = await window.dataSdk.create({
+      full_name: document.getElementById('cf-name').value,
+      email: document.getElementById('cf-email').value,
+      phone: document.getElementById('cf-phone').value,
+      message: document.getElementById('cf-message').value,
+      submitted_at: new Date().toISOString()
+    });
+
+    btn.disabled = false;
+    txtEl.classList.remove('hidden');
+    loadEl.classList.add('hidden');
+
+    if (result.isOk) {
+      showToast('تم إرسال رسالتك بنجاح! سنرد خلال 24-48 ساعة', 'success');
+      document.getElementById('contact-form').reset();
+    } else {
+      showToast('حدث خطأ، يرجى المحاولة مرة أخرى', 'error');
+    }
+  });
+
+  function showToast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = `toast toast-${type} show`;
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const icon = btn.querySelector('[data-lucide]');
+    answer.classList.toggle('hidden');
+    icon.style.transform = answer.classList.contains('hidden') ? '' : 'rotate(180deg)';
+  }
+
+  // Mobile menu
+  document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+  });
+  document.querySelectorAll('.mobile-nav').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+  });
+
+  // Init Lucide
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9fdb3df5778ee214',t:'MTc3OTExMTI5NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
